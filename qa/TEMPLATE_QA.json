@@ -1,0 +1,7 @@
+{
+  "tools": 68,
+  "layouts": 204,
+  "pass": 68,
+  "failed": [],
+  "checks": "Canvas preview outputs render and 3 distinct pixel hashes per tool."
+}

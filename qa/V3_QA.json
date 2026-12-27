@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Landscape A4 and 45 × 35 mm photo geometry",
+    "300 dpi landscape sheet, adjusted synthetic photo and border",
+    "Pan/zoom/rotation change exported image",
+    "Exact physical PDF landscape page dimensions",
+    "Oversize photos rejected",
+    "Appointment validation, 96 choices, IST conversion, unset prices locked",
+    "Past booking dates rejected",
+    "Long Gujarati biodata paginates in all 3 layouts"
+  ],
+  "passed": 8,
+  "livePayment": false,
+  "onlineBooking": false,
+  "notes": "Appointment is a local request draft; no merchant/account approved. No paid receipt in browser. No real customer data."
+}

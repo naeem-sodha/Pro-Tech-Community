@@ -1,0 +1,20 @@
+# Verification record
+Automated checks run locally on the community source:
+- 164 unique catalogue entries; 162 included basic workflows, 2 unavailable.
+- PDF merge/QR generation; calculation, expression parsing, CSV, date and checksum tests.
+- Photo geometry and 300 DPI 3508×2480 landscape sheet, exact physical PDF dimensions, adjustment and border; invalid size rejected.
+- Gujarati long biodata pagination in 3 layouts.
+- 68 template-bearing tools, 204 rendered distinct previews; no template rendering failures.
+- 71 portal cards, 91 HTTPS links, route validity, search aliases and known icons. Link syntax checked; not all external sites were live-validated.
+- All 181 rates initially unset; optional local settings and local draft price tested.
+- First-party source scanner checks known owner identifiers and omitted merchant/imported-price modules.
+
+Actual browser preview:
+- English and Gujarati home, readable navigation, global Gujarati Aadhaar search.
+- Template studio shows 68 tools with three layouts.
+- Rate sheet shows 0/181 completed before configuring.
+- Shop setup is blank by default.
+- Synthetic request: no merchant payment, no verified receipt, no WhatsApp target when blank, copy and download controls. No customer records sent.
+- Screenshots are captured from this actual app using only synthetic data.
+
+Limitations: not all catalog tools have individual end-to-end tests, and actual hardware print accuracy, live external services and public adoption are unverified. No government issuance or online payments are provided.
