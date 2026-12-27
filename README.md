@@ -1,5 +1,3 @@
-> **Repository import in progress.** The readable source, documentation and screenshots are available below, but not every individual bundled binary asset is on this branch yet. For the complete working offline edition, download and extract [Pro Tech Community Source v0.1.0](downloads/Pro-Tech-Community-Source-v0.1.0.zip) (all 467 files, SHA-256 `27a486aa18ab8fc7fc2e3c90c3574034f02bbb2572c4e88d7c39ca59eb6e5089`). Run the app and QA from the extracted archive until the full individual file import is finished.
-
 # Pro Tech Community Edition
 
 **One workspace. Every cyber café.** A free, independent, browser-based toolkit for small cyber cafés, print shops, community service desks, and developers building local-first document workflows.
