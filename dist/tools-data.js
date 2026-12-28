@@ -179,5 +179,16 @@ shop|whatsapp|WhatsApp Direct Sender|સીધો વોટ્સએપ મે�
 shop|exam-age|Exam Age Eligibility|પરીક્ષા ઉંમર પાત્રતા|calc
 festival|new-year|New Year Countdown & Card|નવા વર્ષનું કાર્ડ|card
 festival|christmas|Christmas Card & Photo|ક્રિસમસ કાર્ડ|card
-festival|sticker|WhatsApp Sticker Maker|વોટ્સએપ સ્ટિકર|sticker`;
+festival|sticker|WhatsApp Sticker Maker|વોટ્સએપ સ્ટિકર|sticker
+print|photo-print-8|8 Photos on 4×6|ચાર બાય છ પર 8 ફોટા|photo-pro
+print|photo-print-a4|A4 Full Photo Print|A4 સંપૂર્ણ ફોટો|photo-pro
+print|photo-print-4x6|4×6 Photo Print|ચાર બાય છ ફોટો પ્રિન્ટ|photo-pro
+print|photo-4x6-a4|4×6 Photos on A4|A4 પર ચાર બાય છ ફોટા|photo-pro
+print|notary-photo|Notary Photo Maker|નોટરી ફોટો બનાવો|photo-pro
+print|joint-photo|Joint Photo Maker|જોઇન્ટ ફોટો બનાવો|photo-pro
+pdf|document-album|Document Album|દસ્તાવેજ આલ્બમ|document-pro
+photo|document-crop-pro|Document Crop & Straighten|દસ્તાવેજ ક્રોપ અને સીધો કરો|document-pro
+image|remove-bg-pro|Background Removal Studio|બેકગ્રાઉન્ડ દૂર કરો સ્ટુડિયો|document-pro
+print|pvc-card-print|Existing ID / PVC Card Print|જૂનું ID / PVC કાર્ડ પ્રિન્ટ|photo-pro
+docs|job-application|Job Application Maker|નોકરી અરજી બનાવો|document`;
 const TOOLS=RAW.split('\n').map((line,i)=>{const [cat,id,name,gu,kind]=line.split('|');return {cat,id,name,gu,kind,i}});

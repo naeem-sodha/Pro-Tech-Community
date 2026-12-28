@@ -6,3 +6,6 @@ qa/v3-passport-landscape.png
 
 .openai/
 dist/downloads/*.zip
+
+# Track the current public download for Sites deployment.
+!dist/downloads/Pro-Tech-Community-Source-v0.3.0.zip

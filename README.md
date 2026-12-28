@@ -1,4 +1,4 @@
-# Pro Tech Community Edition · v0.2.0
+# Pro Tech Community Edition · v0.3.0
 
 **One workspace. Every cyber café.** A free, independent, browser-based toolkit for small cyber cafés, print shops, community service desks, and developers building local-first document workflows.
 
@@ -7,7 +7,12 @@
 ## Why this project exists
 Small digital service desks often need multiple separate utilities to prepare documents, photos, print sheets and service requests. Pro Tech combines those everyday workflows in an accessible English/Gujarati interface. Its core tools run in the browser, without a required account or subscription. It aims to reduce repeated uploads of sensitive files and support small operators who lack expensive software budgets.
 
-## What is new in v0.2.0
+## What is new in v0.3.0
+- Eleven additional local workflows and an expanded service/portal directory; measured 4×6/A4 photo sheets, joint/notary layouts, document album, manual perspective correction, border-connected background removal, and generic card-printing workflows.
+- New job application maker and improved selected original template layouts.
+- [Reference feature map](qa/AK_PRINT_HUB_FEATURE_MAP.md) distinguishes local tools from external processing, payment verification and official-service limitations.
+
+## What changed in v0.2.0
 - Portal cards now provide direct links, an options dialog, category filters, count, saved items and reset.
 - Photo layout adds size presets, keyboard/pointer adjustment, zoom and rotation controls, and a paginated live sheet preview. Export remains 300 DPI with physical PDF dimensions.
 - Customer-session clearing now releases temporary previews, selected files and results; automatic clearing after exports can be turned off per tool. Downloads remain on the device. This is not forensic erasure.
@@ -15,10 +20,10 @@ Small digital service desks often need multiple separate utilities to prepare do
 - The [164-entry comparison matrix](qa/TOOL_BENCHMARK_164.csv) and [benchmark guidance](qa/TOOL_BENCHMARK_GUIDANCE.md) identify improvement priorities, not implemented feature parity or audited external claims.
 
 ## What is included
-- 164 catalogue entries, 162 basic included workflows, and 2 clearly marked unavailable entries.
+- 175 catalogue entries, 173 included workflows, and 2 clearly marked unavailable entries.
 - PDF merge, split, conversion and compression; photo resize/compression, photo-sheet builder with millimetre dimensions, image positioning, rotation and borders.
-- 68 template-bearing tools with 204 distinct compositions, including resume, marriage biodata, invoice, visiting card and poster.
-- 71 colour-coded public-service portal cards and 91 HTTPS links, searchable in English/Gujarati. Official portal destinations are external and can change.
+- 69 template-bearing tools with 207 distinct compositions, including resume, marriage biodata, invoice, visiting card and poster.
+- 75 colour-coded public-service portal cards and 96 HTTPS links, searchable in English/Gujarati. Official portal destinations are external and can change.
 - 96 service groups, 181 locally editable blank charge lines, optional local shop setup, and unconfirmed appointment-request drafts that can be copied, downloaded, or voluntarily opened in WhatsApp.
 - No embedded personal details, default payment receiver, personal rates, integrated payment processor, automatic paid receipts, online booking backend, or customer accounts.
 
@@ -51,9 +56,9 @@ Install the development test dependency, then run:
 npm install
 npm test
 ```
-The tests verify catalogue sizes, core algorithms, PDF/QR generation, physical photo geometry, photo adjustment, appointment dates, 204 unique template compositions, portal routing, empty initial rates and owner-identifier exclusion. Browser-tested workflows include global Gujarati Aadhaar search, template studio, anonymous shop setup, 0/181 initial rates, and a synthetic local appointment draft without a merchant or outbound message.
+The tests verify catalogue sizes, core algorithms, PDF/QR generation, physical photo geometry, photo adjustment, appointment dates, 207 unique template compositions, portal routing, empty initial rates and owner-identifier exclusion. Browser-tested workflows include global Gujarati Aadhaar search, template studio, anonymous shop setup, 0/181 initial rates, and a synthetic local appointment draft without a merchant or outbound message.
 
-Not all 162 workflows have been tested end to end. Actual printer calibration, broad adoption, multilingual OCR, advanced AI image features and regulated-service availability are not established. Two tools remain unavailable; others may require supported browser features. The optional public IP and YouTube thumbnail tools use external requests only when initiated; local voice recognition is conditional on browser support and installed language packs.
+Not all 173 workflows have been tested end to end. Actual printer calibration, broad adoption, multilingual OCR, advanced AI image features and regulated-service availability are not established. Two tools remain unavailable; others may require supported browser features. The optional public IP and YouTube thumbnail tools use external requests only when initiated; local voice recognition is conditional on browser support and installed language packs.
 
 ## Open-source maintenance
 The release is MIT for original project code, with third-party licenses preserved. Initial development was AI-assisted and is meant for active human maintenance. This is an early community release, not a claim of widespread deployment, users, stars, or commercial traction.
@@ -62,3 +67,7 @@ Contribute bug reports with synthetic data, new language translations, accessibl
 
 ## License
 See [LICENSE](LICENSE). Third-party software, fonts and training data remain under their original licenses.
+
+## Print-hub directory release
+
+The clean tool directory groups everyday, photo, design, PDF and official-portal workflows. An accessible two-column Services menu and the category drawer remain available. 11 new workflows include accurate 35 × 45 mm eight-photo landscape 4×6 sheets, full A4 and 4×6, 4×6 on A4, notary and joint photo layouts, an existing-card print preset, a document album, four-corner perspective crop, color-key background removal and a job application maker. All editing and output remain on-device. No automated portrait segmentation or automatic document-edge detection is claimed. Photo sizes are editable generic dimensions; verify the receiving office requirements. Original reference feature inventory: `qa/AK_PRINT_HUB_FEATURE_MAP.md`.

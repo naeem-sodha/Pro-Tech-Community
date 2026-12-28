@@ -1,1 +1,14 @@
-{"name":"pro-tech-community","version":"0.2.0","private":true,"description":"Free browser-local toolkit for independent cyber cafés and print shops","scripts":{"test":"node qa/verify.cjs && node qa/v3-verify.cjs && node qa/portal-verify.cjs && node qa/community-verify.cjs && node qa/template-verify.cjs","serve":"node scripts/serve.cjs"},"devDependencies":{"@napi-rs/canvas":"0.1.100"},"license":"MIT"}
+{
+  "name": "pro-tech-community",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Free browser-local toolkit for independent cyber caf\u00e9s and print shops",
+  "scripts": {
+    "test": "node qa/verify.cjs && node qa/v3-verify.cjs && node qa/portal-verify.cjs && node qa/community-verify.cjs && node qa/template-verify.cjs && node qa/photo-pro-verify.cjs && node qa/document-pro-verify.cjs && node qa/directory-verify.cjs",
+    "serve": "node scripts/serve.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "license": "MIT"
+}

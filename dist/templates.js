@@ -8,14 +8,14 @@ const CERT_ID=new Set(['certificate','bulk-cert','award']);
 const INVITE_ID=new Set(['wedding','birthday','naamkaran','housewarming','photo-invite','condolence','wish','new-year','christmas']);
 function familyOf(t){if(t.id==='resume')return 'resume';if(t.id==='biodata')return 'biodata';if(t.kind==='document')return 'document';if(t.kind==='billing')return 'billing';if(t.kind==='card'||t.kind==='bulk-card'){if(CARD_ID.has(t.id))return 'card';if(CERT_ID.has(t.id))return 'certificate';if(INVITE_ID.has(t.id))return 'invitation';return 'poster'}return t.id==='qr-design'?'qr':t.kind==='effect'?'photoeffect':t.kind}
 const TM={
-resume:[['Executive','Classic single-column professional CV'],['Modern Split','Contrast sidebar for skills and contact'],['Editorial','Strong header, timeline and structured sections']],
-biodata:[['Heritage','Warm ornamental frame and central portrait'],['Contemporary','Photo-led sidebar and clean sections'],['Elegant','Minimal gold header and aligned details']],
-document:[['Classic Letter','Traditional header and linear body'],['Corporate Panel','Distinct header block and left rule'],['Modern Editorial','Centred title with clean framed page']],
+resume:[['Executive Slate','Restrained black & white CV with a ruled masthead'],['Consultant','Two-column portfolio résumé with dark sidebar'],['Contemporary','Colour masthead, profile and timeline-style sections']],
+biodata:[['Royal Heritage','Double-rule gold border and formal portrait'],['Emerald Profile','Portrait-led sidebar, clean information rows'],['Rose Editorial','Contemporary masthead and soft section panels']],
+document:[['Formal Letter','Restrained letterhead and ruled masthead'],['Corporate','Coloured masthead, subtle margin and page footer'],['Institutional','Centred formal title, inset rules and generous margins']],
 billing:[['Professional','Clean navy title and traditional table'],['Modern Split','Supplier details in coloured side panel'],['Minimal Ledger','White ledger table and teal summary']],
-card:[['Signature','Classic horizontal section layout'],['Side Panel','Distinct split block and details'],['Minimal','Centered composition and open whitespace']],
+card:[['Signature','Professional header and photo hierarchy'],['Side Panel','Modern split panel with clear details'],['Minimal','Elegant centred composition']],
 certificate:[['Formal Gold','Classic formal border and central recipient'],['Ribbon','Modern header ribbon, split signature area'],['Prestige','Deep side band and elegant editorial text']],
 invitation:[['Ornate','Elegant symmetrical frame and invitation text'],['Photo Story','Large photo area and split composition'],['Modern Romance','Soft geometric accents and spacious type']],
-poster:[['Bold Campaign','Large headline and high contrast banner'],['Editorial Split','Distinct graphic panel and left-aligned details'],['Studio Minimal','Open composition with central content']],
+poster:[['Campaign','Graphic diagonal masthead with strong hierarchy'],['Showcase','Editorial image and service information panel'],['Studio Premium','Framed visual and prominent contact block']],
 stamp:[['Round Seal','Circular outline and centred type'],['Oval Mark','Horizontal oval with double outline'],['Rectangular','Classic rectangular business stamp']],
 calendar:[['Annual Classic','Clean readable month grid'],['Photo Calendar','Photo-led layout with colour header'],['Colour Blocks','Month panels with distinctive accents']],
 'photo-sheet':[['Grid','Even measured grid and cut guides'],['Centre Fit','Centred full-image grid; no cropping'],['Cut & Trim','Measured grid with double trim guides']],
@@ -68,29 +68,29 @@ renderCard=renderStudioCard;
 function resumeData(){return {name:'Aarav Patel',role:'Graphic Designer',contact:'aarav@example.com\n+91 00000 00000\nYour city, Gujarat',profile:'Creative professional with experience in brand identity, print and digital media. Delivers clear, useful designs with careful attention to detail.',experience:'Graphic Designer — Sample Studio\n2023 – Present\nDesigned brand identities, brochures and campaign graphics. Coordinated project delivery and client revisions.\n\nDesign Intern — Example Agency\n2022 – 2023\nPrepared print-ready layouts and assisted with website assets.',education:'Bachelor of Commerce\n2022 | Example University',skills:'Adobe Illustrator\nPhotoshop\nCanva\nWeb design\nClient communication',languages:'Gujarati · Hindi · English',certs:'Graphic Design Diploma',accent:'#6247d6'}}
 function resumePages(d,variant,im=null){const W=1240,H=1754,m=68,a=d.accent||'#6247d6',ink='#23304b',font=26,lh=39,pages=[];let c,x,y,mainX,mainW,first=true,pg=0;
 function newPage(){c=canvas(W,H,'#fff');x=c.getContext('2d');pg++;let v=variant;
- if(v===1){let sw=365;x.fillStyle=a;x.fillRect(0,0,sw,H);mainX=sw+54;mainW=W-mainX-60;x.fillStyle='#fff';x.font='700 31px '+ST_FONT;if(im&&first)photoIn(x,im,75,75,215,215,'round');let sy=im&&first?350:102;fitLine(x,'CONTACT',35,sy,300,24,'700','left','#fff');sy=studioText(x,d.contact,35,sy+50,295,22,33,'#fff','left','400',8).y+35;for(let [l,v] of [['SKILLS',d.skills],['LANGUAGES',d.languages],['CERTIFICATIONS',d.certs]]){if(!v)continue;fitLine(x,l,35,sy,295,24,'700','left','#fff');sy=studioText(x,v,35,sy+40,295,22,32,'#fff','left','400',11).y+38;if(sy>H-90)break}fitLine(x,d.name,mainX,126,mainW,66,'700','left',ink);fitLine(x,d.role,mainX,184,mainW,33,'400','left',a);x.fillStyle=a;x.fillRect(mainX,209,mainW,5);y=280}
+ if(v===1){let sw=365;x.fillStyle='#182a3c';x.fillRect(0,0,sw,H);x.fillStyle=a;x.fillRect(0,0,sw,12);;mainX=sw+54;mainW=W-mainX-60;x.fillStyle='#fff';x.font='700 31px '+ST_FONT;if(im&&first)photoIn(x,im,75,75,215,215,'round');let sy=im&&first?350:102;fitLine(x,'CONTACT',35,sy,300,24,'700','left','#fff');sy=studioText(x,d.contact,35,sy+50,295,22,33,'#fff','left','400',8).y+35;for(let [l,v] of [['SKILLS',d.skills],['LANGUAGES',d.languages],['CERTIFICATIONS',d.certs]]){if(!v)continue;fitLine(x,l,35,sy,295,24,'700','left','#fff');sy=studioText(x,v,35,sy+40,295,22,32,'#fff','left','400',11).y+38;if(sy>H-90)break}fitLine(x,d.name,mainX,126,mainW,66,'700','left',ink);fitLine(x,d.role,mainX,184,mainW,33,'400','left',a);x.fillStyle=a;x.fillRect(mainX,209,mainW,5);y=280}
  else if(v===2){mainX=90;mainW=W-180;x.fillStyle=a;x.fillRect(0,0,W,315);x.fillStyle='#ffffff1a';x.beginPath();x.arc(W-130,10,240,0,TAU);x.fill();fitLine(x,d.name,90,130,im&&first?805:1060,65,'700','left','#fff');fitLine(x,d.role,90,195,im&&first?800:1060,36,'400','left','#fff');studioText(x,d.contact.replaceAll('\n','  •  '),90,255,im&&first?800:1060,24,30,'#fff','left','400',2);if(im&&first)photoIn(x,im,930,68,230,230,'round');y=350}
- else{mainX=m;mainW=W-2*m;fitLine(x,d.name,m,120,im&&first?900:mainW,64,'700','left',ink);fitLine(x,d.role,m,181,im&&first?900:mainW,32,'400','left',a);studioText(x,d.contact.replaceAll('\n','   |   '),m,233,im&&first?900:mainW,23,32,'#596579','left','400',2);if(im&&first)photoIn(x,im,W-230,63,160,175);x.fillStyle=a;x.fillRect(m,268,mainW,5);y=342}
+ else{mainX=m;mainW=W-2*m;x.fillStyle=a;x.fillRect(0,0,W,13);fitLine(x,d.name,m,120,im&&first?900:mainW,64,'700','left',ink);fitLine(x,d.role,m,181,im&&first?900:mainW,32,'400','left',a);studioText(x,d.contact.replaceAll('\n','   |   '),m,233,im&&first?900:mainW,23,32,'#596579','left','400',2);if(im&&first)photoIn(x,im,W-230,63,160,175);x.fillStyle=a;x.fillRect(m,268,mainW,5);y=342}
  first=false
 }
 function finish(){x.font='20px '+ST_FONT;x.fillStyle='#8c94a5';x.textAlign='right';x.fillText('Page '+pg,W-55,H-45);pages.push(c)}
-function section(title,text){if(!text?.trim())return;if(y+120>H-100){finish();newPage()}x.textAlign='left';if(variant===2){x.fillStyle=a;x.beginPath();x.arc(mainX-22,y-8,8,0,TAU);x.fill();x.strokeStyle=shade(a,'66');x.lineWidth=3;x.beginPath();x.moveTo(mainX-22,y+7);x.lineTo(mainX-22,Math.min(H-110,y+86));x.stroke()}fitLine(x,title,mainX,y,mainW,29,'700','left',a);y+=40;x.font=font+'px '+ST_FONT;let lines=wrap(x,text,mainW);for(let l of lines){if(y>H-108){finish();newPage();fitLine(x,title+' (continued)',mainX,y,mainW,27,'700','left',a);y+=46}x.font=font+'px '+ST_FONT;x.fillStyle=ink;x.textAlign='left';x.fillText(l,mainX,y,mainW);y+=lh}y+=24}
+function section(title,text){if(!text?.trim())return;if(y+120>H-100){finish();newPage()}x.textAlign='left';if(variant===2){x.fillStyle=a;x.beginPath();x.arc(mainX-22,y-8,8,0,TAU);x.fill();x.strokeStyle=shade(a,'66');x.lineWidth=3;x.beginPath();x.moveTo(mainX-22,y+7);x.lineTo(mainX-22,Math.min(H-110,y+86));x.stroke()}fitLine(x,title,mainX,y,mainW,28,'700','left',a);x.fillStyle=shade(a,'32');x.fillRect(mainX,y+12,mainW,1.5);y+=48;x.font=font+'px '+ST_FONT;let lines=wrap(x,text,mainW);for(let l of lines){if(y>H-108){finish();newPage();fitLine(x,title+' (continued)',mainX,y,mainW,27,'700','left',a);y+=46}x.font=font+'px '+ST_FONT;x.fillStyle=ink;x.textAlign='left';x.fillText(l,mainX,y,mainW);y+=lh}y+=24}
 newPage();section('PROFILE',d.profile);section('EXPERIENCE',d.experience);section('EDUCATION',d.education);if(variant!==1){section('SKILLS',d.skills);section('CERTIFICATIONS',d.certs);section('LANGUAGES',d.languages)}else { // Sidebar content also gets printed in text flow if it exceeds one page.
  if((d.contact+d.skills+d.languages+d.certs).length>310){section('CONTACT & SKILLS',d.contact+'\n'+d.skills);section('CERTIFICATIONS & LANGUAGES',d.certs+'\n'+d.languages)}
 }finish();return pages}
 function biodataData(){return {name:'Sample Name',role:'Marriage biodata',personal:'Date of birth: 01 January 1998\nHeight: 5 ft 8 in\nResidence: Your city, Gujarat',education:'Education: Bachelor of Commerce\nOccupation: Business professional',family:'Father: [Name]\nMother: [Name]\nSiblings: [Details]',contact:'Contact: +91 XXXXX XXXXX',about:'Personal details and family introduction',accent:'#a47736'}}
-function biodataPages(d,v,im){let c=canvas(1240,1754,'#fffdf8'),x=c.getContext('2d'),a=d.accent||'#ae803f',ink='#37283a',m=75,left=m,w=1090,y=310,ph=0;let title=d.role||'MARRIAGE BIODATA';if(v===0){paperFrame(x,1240,1754,a,37,4);decorativeCorner(x,1240,1754,a);fitLine(x,title,620,132,1050,44,'700','center',a);fitLine(x,d.name,620,220,1050,58,'700','center',ink);if(im){photoIn(x,im,490,255,260,315);y=640}else y=340}
+function biodataPages(d,v,im){let c=canvas(1240,1754,'#fffdf8'),x=c.getContext('2d'),a=d.accent||'#ae803f',ink='#37283a',m=75,left=m,w=1090,y=310,ph=0;let title=d.role||'MARRIAGE BIODATA';if(v===0){paperFrame(x,1240,1754,a,37,4);decorativeCorner(x,1240,1754,a);x.strokeStyle=a;x.lineWidth=1.6;for(let xx of [104,1136])for(let yy of [104,1650]){x.save();x.translate(xx,yy);x.rotate(Math.PI/4);x.strokeRect(-18,-18,36,36);x.strokeRect(-26,-26,52,52);x.restore()}fitLine(x,title,620,132,1050,44,'700','center',a);fitLine(x,d.name,620,220,1050,58,'700','center',ink);if(im){photoIn(x,im,490,255,260,315);y=640}else y=340}
 else if(v===1){x.fillStyle=a;x.fillRect(0,0,390,1754);x.fillStyle='#fff';fitLine(x,title,195,120,330,31,'700','center','#fff');if(im)photoIn(x,im,65,175,260,330,'rect');fitLine(x,'CONTACT',45,im?590:240,300,24,'700','left','#fff');studioText(x,d.contact,45,im?645:295,300,25,38,'#fff','left','400',10);left=440;w=730;fitLine(x,d.name,left,145,w,55,'700','left',ink);fitLine(x,title,left,200,w,30,'400','left',a);y=300}
 else{rectCanvas(x,0,0,1240,270,a);fitLine(x,title,75,95,im?850:1090,34,'700','left','#fff');fitLine(x,d.name,75,190,im?850:1090,61,'700','left','#fff');if(im)photoIn(x,im,940,40,220,220,'round');y=355}
 let blocks=[['PERSONAL DETAILS',d.personal],['EDUCATION & CAREER',d.education],['FAMILY',d.family],['ABOUT',d.about],...(v===1?[]:[['CONTACT',d.contact]])];let pages=[];
-for(let [title,body] of blocks){if(!body?.trim())continue;if(y>1545){pages.push(c);c=canvas(1240,1754,'#fffdf8');x=c.getContext('2d');if(v===0)paperFrame(x,1240,1754,a,37,4);left=m;w=1090;fitLine(x,d.name+' · continued',m,120,w,40,'700','left',a);y=205}fitLine(x,title,left,y,w,26,'700','left',a);y+=46;x.font='27px '+ST_FONT;let ls=wrap(x,body,w);for(let line of ls){if(y>1610){pages.push(c);c=canvas(1240,1754,'#fffdf8');x=c.getContext('2d');left=m;w=1090;fitLine(x,d.name+' · continued',m,120,w,40,'700','left',a);y=210}x.font='27px '+ST_FONT;x.fillStyle=ink;x.textAlign='left';x.fillText(line,left,y,w);y+=41}y+=45}pages.push(c);return pages}
+for(let [title,body] of blocks){if(!body?.trim())continue;if(y>1545){pages.push(c);c=canvas(1240,1754,'#fffdf8');x=c.getContext('2d');if(v===0)paperFrame(x,1240,1754,a,37,4);left=m;w=1090;fitLine(x,d.name+' · continued',m,120,w,40,'700','left',a);y=205}if(v===2){x.fillStyle=shade(a,'14');rounded(x,left-12,y-38,w+24,48,8);x.fill()}fitLine(x,title,left,y,w,26,'700','left',a);x.fillStyle=shade(a,'44');x.fillRect(left,y+13,w,2);y+=48;x.font='27px '+ST_FONT;let ls=wrap(x,body,w);for(let line of ls){if(y>1610){pages.push(c);c=canvas(1240,1754,'#fffdf8');x=c.getContext('2d');left=m;w=1090;fitLine(x,d.name+' · continued',m,120,w,40,'700','left',a);y=210}x.font='27px '+ST_FONT;x.fillStyle=ink;x.textAlign='left';x.fillText(line,left,y,w);y+=41}y+=45}pages.push(c);return pages}
 function rectCanvas(x,a,b,w,h,color){x.fillStyle=color;x.fillRect(a,b,w,h)}
 function resumeBiodataTool(t){let bio=t.id==='biodata',d=bio?biodataData():resumeData();fields(field('name','Full name',d.name)+field('role',bio?'Document heading':'Professional title',d.role)+(bio?area('personal','Personal details',d.personal,5)+area('education','Education & occupation',d.education,4)+area('family','Family details',d.family,5)+area('about','About',d.about,3)+area('contact','Contact',d.contact,3):area('contact','Contact (email, phone, location)',d.contact,3)+area('profile','Professional summary',d.profile,4)+area('experience','Work experience (title, organisation, dates, achievements)',d.experience,7)+area('education','Education',d.education,4)+area('skills','Skills',d.skills,4)+area('certs','Certifications',d.certs,3)+field('languages','Languages',d.languages))+file('photo','Optional portrait photo')+field('color','Accent colour',d.accent,'color'));note('Choose a layout above, enter accurate details and generate a print-ready PDF. The sample is fictional; replace it with your details. Export is a visual, print-ready PDF, not a guarantee of ATS compatibility.');button(bio?'Generate biodata':'Generate resume',async()=>{await document.fonts.ready;let im=F('photo')[0]?await img(F('photo')[0]):null,d=bio?{name:V('name'),role:V('role'),personal:V('personal'),education:V('education'),family:V('family'),about:V('about'),contact:V('contact'),accent:V('color')}:{name:V('name'),role:V('role'),contact:V('contact'),profile:V('profile'),experience:V('experience'),education:V('education'),skills:V('skills'),certs:V('certs'),languages:V('languages'),accent:V('color')};if(!d.name.trim())throw Error('Enter a name.');let pages=bio?biodataPages(d,studioVariant,im):resumePages(d,studioVariant,im);await showPDF(await canvasPDF(pages),t.id+'-'+(studioVariant+1)+'.pdf');action('First page PNG',async()=>download(await cblob(pages[0]),t.id+'.png'))})}
 function docPages(d,v,im){let W=1240,H=1754,m=76,c,x,y,px,pw,pages=[],pn=0,a=d.accent||'#6849cf';function init(){c=canvas(W,H,'#fff');x=c.getContext('2d');pn++;if(v===0){x.fillStyle=a;x.fillRect(0,0,W,18);fitLine(x,d.title,m,120,im?900:1090,45,'700','left','#23304b');fitLine(x,d.sub,m,166,im?900:1090,28,'400','left',a);x.strokeStyle=a;x.lineWidth=2;x.beginPath();x.moveTo(m,200);x.lineTo(W-m,200);x.stroke();if(im)drawFit(x,im,1030,53,140,123);px=m;pw=1090;y=253}
  else if(v===1){x.fillStyle=a;x.fillRect(0,0,W,250);fitLine(x,d.title,76,114,im?890:1090,47,'700','left','#fff');fitLine(x,d.sub,78,174,im?890:1090,28,'400','left','#fff');if(im)drawFit(x,im,1030,55,145,137);x.fillStyle=shade(a,'18');x.fillRect(0,250,47,H-250);px=100;pw=1064;y=320}
- else{paperFrame(x,W,H,a,32,1.5);fitLine(x,d.title,W/2,115,W-180,43,'700','center','#23304b');fitLine(x,d.sub,W/2,166,W-180,28,'400','center',a);if(im)drawFit(x,im,W-220,40,120,120);x.fillStyle=a;x.fillRect(W*.38,191,W*.24,4);px=95;pw=1050;y=252}
+ else{paperFrame(x,W,H,a,32,1.5);fitLine(x,d.title,W/2,115,im?750:W-180,43,'700','center','#23304b');fitLine(x,d.sub,W/2,166,im?750:W-180,28,'400','center',a);if(im)drawFit(x,im,W-220,40,120,120);x.fillStyle=a;x.fillRect(W*.38,191,W*.24,4);px=95;pw=1050;y=252}
  if(d.id==='handwriting'){x.strokeStyle='#d7e6f1';x.lineWidth=1.3;for(let yy=y+8;yy<1635;yy+=d.size*1.7){x.beginPath();x.moveTo(px,yy);x.lineTo(px+pw,yy);x.stroke()}}}
-function end(){x.fillStyle=a;x.font='20px '+ST_FONT;x.textAlign='left';x.fillText(d.footer||'',px,1680,pw-90);x.textAlign='right';x.fillText(String(pn),W-75,1680);pages.push(c)}
+function end(){x.fillStyle=shade(a,'38');x.fillRect(px,1645,pw,2);x.fillStyle=a;x.font='20px '+ST_FONT;x.textAlign='left';x.fillText(d.footer||'',px,1680,pw-90);x.textAlign='right';x.fillText(String(pn),W-75,1680);pages.push(c)}
 init();x.font=d.size+'px '+ST_FONT;let ls=wrap(x,d.body,pw);for(let line of ls){if(y>1610){end();init()}x.fillStyle='#283348';x.font=d.size+'px '+ST_FONT;x.textAlign='left';x.fillText(line,px,y,pw);y+=d.size*1.65}end();return pages}
 function billingCanvas(d,v){let c=canvas(1240,1754,'#fff'),x=c.getContext('2d'),a=d.color||'#6748d7',ink='#25334b',left=65,r=1175,tw=1110,top=340,cols;let entries=d.entries||[['Design service',1,500]],subtotal=entries.reduce((s,r)=>s+(+r[1])*(+r[2]),0),discount=subtotal*(d.discount||0)/100,tax=(subtotal-discount)*(d.tax||0)/100,total=subtotal-discount+tax;
  if(v===0){rectCanvas(x,0,0,1240,185,a);fitLine(x,d.title,65,85,1000,54,'700','left','#fff');fitLine(x,d.business,65,140,1000,29,'400','left','#fff');fitLine(x,'Bill to: '+d.customer,65,246,990,28,'700','left',ink);fitLine(x,d.date+' | #'+d.ref,65,292,1100,25,'400','left',ink)}
@@ -131,3 +131,84 @@ collageTool=function(t){fields(file('images','Select photos','image/*',true)+row
 omrTool=function(t){fields(row(field('questions','Number of questions',40,'number','min=1 max=100'),sel('options','Options',[4,5],4))+field('title','Exam title','Practice OMR sheet')+area('key','Optional answer key (A B C D…)','')+area('answers','Candidate answers (A B C D…)',''));button('Generate OMR PDF',async()=>{let q=clamp(N('questions'),1,100),n=N('options'),v=studioVariant,c=canvas(1240,1754,'#fff'),x=c.getContext('2d'),ink='#182d48',a=v===1?'#6247d6':'#173c52';if(v===1){rectCanvas(x,0,0,1240,125,a);fitLine(x,V('title'),65,87,1090,43,'700','left','#fff')}else fitLine(x,V('title'),65,85,1090,43,'700','left',ink);fitLine(x,'Name: _____________________   Roll: __________',65,v===1?185:145,1090,27,'400','left',ink);let cols=v===2?2:Math.ceil(q/25),per=Math.ceil(q/cols),cw=1120/cols,step=Math.min(61,(v===1?1490:1525)/per),start=v===1?242:215,r=Math.min(14,step*.26,(cw-45)/n*.27);for(let i=0;i<q;i++){let col=Math.floor(i/per),ridx=i%per,px=60+col*cw,py=start+ridx*step;if(v===1&&ridx%5===0)rectCanvas(x,px,py-step*.45,cw-10,step*.9,'#ebe7ff');fitLine(x,String(i+1).padStart(2,'0'),px+4,py+6,40,20,'700','left',ink);for(let j=0;j<n;j++){let xx=px+42+(j+.5)*(cw-50)/n;x.strokeStyle=ink;x.lineWidth=1.5;x.beginPath();x.arc(xx,py,r,0,TAU);x.stroke();fitLine(x,String.fromCharCode(65+j),xx,py+4,r*1.65,Math.min(15,r), '400','center',ink)}}showCanvas(c,'omr-sheet-'+(v+1)+'.png');if(V('key').trim()&&V('answers').trim()){let k=V('key').toUpperCase().match(/[A-E]/g)||[],a=V('answers').toUpperCase().match(/[A-E]/g)||[],correct=k.reduce((s,v,i)=>s+(v===a[i]?1:0),0);E('#result-note').textContent=correct+' / '+k.length+' correct (manual entered answers)'}})}
 // A genuine selected layout applies to bulk imports too.
 bulkCard=function(t){fields(file('csv','Upload CSV (name, detail, contact)','text/csv,.csv')+area('data','Or CSV data','name,detail,contact\nSample Person,Creative Studio,Contact\nExample Student,Class 10,ID 002')+field('title','Card / certificate heading',t.id==='bulk-cert'?'CERTIFICATE OF PARTICIPATION':'PRO TECH')+field('color','Accent','#6748d7','color'));note('Export Excel as UTF-8 CSV. First row contains headings. Up to 100 rows. Template selection applies to the whole batch.');button('Generate batch PDF',async()=>{let f=F('csv')[0],txt=f?await f.text():V('data'),rows=parseCSV(txt);if(rows.length<2)throw Error('Add at least one data row and header.');let data=rows.slice(1).filter(r=>r[0]?.trim()).slice(0,100);if(!data.length)throw Error('No valid names found.');let base=t.id==='bulk-cert'?'certificate':t.id==='bulk-visiting'?'visiting':t.id==='bulk-admit'?'admit':'id-card',cs=data.map(r=>renderStudioCard(base,{title:V('title'),name:r[0],body:r[1]||'',footer:r[2]||'',accent:V('color'),bg:'#fffdf7',ink:'#173747',variant:studioVariant}));if(base==='certificate'||base==='admit'){await showPDF(await canvasPDF(cs),'bulk-'+t.id+'-'+(studioVariant+1)+'.pdf')}else{let sheets=[],wmm=base==='visiting'?90:54,hmm=base==='visiting'?50:86,px=1240/210,gap=3,m=5,cols=Math.floor((210-2*m+gap)/(wmm+gap)),nr=Math.floor((297-2*m+gap)/(hmm+gap)),count=cols*nr;for(let i=0;i<cs.length;i+=count){let c=canvas(1240,1754,'#fff'),x=c.getContext('2d');for(let j=0;j<count&&i+j<cs.length;j++){let xx=(m+(j%cols)*(wmm+gap))*px,yy=(m+Math.floor(j/cols)*(hmm+gap))*px;drawFit(x,cs[i+j],xx,yy,wmm*px,hmm*px,'contain');x.strokeStyle='#aaa';x.strokeRect(xx,yy,wmm*px,hmm*px)}sheets.push(c)}await showPDF(await canvasPDF(sheets),'bulk-'+t.id+'-'+(studioVariant+1)+'.pdf')}E('#result-note').textContent=data.length+' documents generated'})}
+
+
+// Dedicated original print ID and campaign artwork. Preview and actual export
+// share this renderer; all displayed words are provided by the editable fields.
+const previousSpecialCard=renderStudioCard;
+const previousDesignDefaults=templateDefaults;
+templateDefaults=id=>id==='poster'?['SPECIAL OFFER','Your Business','Design & creative services\nProfessional print solutions\nDigital support & assistance','Contact us today']:previousDesignDefaults(id);
+function professionalCard(id,o,im=null,logo=null){
+ const [w,h]=o.size||cardSize(id),c=canvas(w,h,o.bg||'#fff'),x=c.getContext('2d'),v=Number(o.variant??studioVariant)||0,
+  s=Math.min(w,h),a=o.accent||'#365e78',ink=o.ink||'#182c40',bg=o.bg||'#fff',m=s*.065,
+  title=o.title||'',name=o.name||'',body=o.body||'',footer=o.footer||'',
+  isID=['employee-id','student-id','id-card'].includes(id), dark='#142d3e';
+ function box(xx,yy,ww,hh,col,r=0){x.fillStyle=col;if(r){rounded(x,xx,yy,ww,hh,r);x.fill()}else x.fillRect(xx,yy,ww,hh)}
+ function tx(t,xx,yy,ww,fs,col=ink,weight='700',align='left'){fitLine(x,t,xx,yy,ww,fs,weight,align,col)}
+ function multiline(t,xx,y,ww,hh,fs,col=ink,align='left',weight='400'){let lines;do{x.font=weight+' '+fs+'px '+ST_FONT;lines=wrap(x,t,ww);if(lines.length*fs*1.35<=hh)break;fs--}while(fs>=s*.023);if(lines.length*fs*1.35>hh)throw Error('Details do not fit. Shorten text or increase artwork size.');return studioText(x,t,xx,y+fs,ww,fs,fs*1.35,col,align,weight).y}
+ function portrait(xx,yy,ww,hh,round=false){let r=round?ww*.5:s*.024;box(xx-4,yy-4,ww+8,hh+8,'#fff',r);photoIn(x,im,xx,yy,ww,hh,round?'round':'rect')}
+ function accentOutline(xx,yy,ww,hh,r=0){x.strokeStyle=a;x.lineWidth=Math.max(2,s*.003);if(r){rounded(x,xx,yy,ww,hh,r);x.stroke()}else x.strokeRect(xx,yy,ww,hh)}
+ function diagonal(col,pts){x.fillStyle=col;x.beginPath();pts.forEach(([xx,yy],i)=>i?x.lineTo(xx,yy):x.moveTo(xx,yy));x.closePath();x.fill()}
+ function mark(xx,yy,sz){if(logo)drawFit(x,logo,xx,yy,sz,sz,'contain')}
+ if(isID){
+  // Vertical ID dimensions retain 54 × 86 mm at print-sheet export.
+  let compact=h<w*1.1;
+  if(compact){return previousSpecialCard(id,o,im,logo)}
+  if(v===0){
+   box(0,0,w,h,bg);box(0,0,w,h*.28,dark);diagonal(a,[[w*.55,0],[w,0],[w,h*.28],[w*.32,h*.28]]);
+   mark(w*.86,m*.55,w*.09);tx(title,w/2,h*.105,w*.72,s*.052,'#fff','700','center');
+   let pw=w*.40,ph=h*.27;portrait((w-pw)/2,h*.17,pw,ph);
+   tx(name,w/2,h*.53,w-2*m,s*.080,ink,'700','center');
+   box(w*.32,h*.555,w*.36,Math.max(3,s*.006),a);
+   multiline(body,w/2,h*.59,w-2*m,h*.245,s*.047,ink,'center');
+   box(0,h*.88,w,h*.12,dark);tx(footer,w/2,h*.945,w-2*m,s*.038,'#fff','400','center');
+  }else if(v===1){
+   box(0,0,w,h,bg);box(0,0,w*.13,h,a);box(w*.13,0,w*.87,h*.18,'#edf2f5');mark(w*.84,h*.025,w*.11);
+   tx(title,w*.20,h*.105,w*.60,s*.049,ink);
+   let pw=w*.39,ph=h*.275;portrait(w*.20,h*.215,pw,ph);
+   box(w*.66,h*.215,w*.26,h*.275,shade(a,'20'),s*.02);
+   x.strokeStyle=a;x.lineWidth=2;for(let i=0;i<4;i++){x.beginPath();x.moveTo(w*.695,h*.27+i*h*.047);x.lineTo(w*.885,h*.27+i*h*.047);x.stroke()}
+   tx(name,w*.20,h*.575,w*.72,s*.074,ink);box(w*.20,h*.605,w*.72,3,a);
+   multiline(body,w*.20,h*.63,w*.72,h*.205,s*.043,ink);
+   tx(footer,w*.20,h*.94,w*.72,s*.037,a,'400');
+  }else{
+   box(0,0,w,h,bg);accentOutline(m*.38,m*.38,w-m*.76,h-m*.76);box(m*.8,m*.8,w-m*1.6,h*.135,shade(a,'18'),s*.015);
+   mark(w*.86,m*.7,w*.08);tx(title,w/2,h*.10,w*.78,s*.043,a,'700','center');
+   let pw=w*.44;portrait((w-pw)/2,h*.19,pw,pw,true);
+   tx(name,w/2,h*.53,w-2*m,s*.077,ink,'700','center');
+   multiline(body,w/2,h*.58,w-2*m,h*.24,s*.044,ink,'center');
+   box(m,h*.865,w-2*m,h*.075,a,s*.02);tx(footer,w/2,h*.913,w-3*m,s*.038,'#fff','400','center');
+  }
+  return c
+ }
+ // Poster uses a different editorial structure for each layout.
+ if(v===0){
+  box(0,0,w,h,bg);box(0,0,w,h*.36,dark);diagonal(a,[[w*.67,0],[w,0],[w,h*.36],[w*.42,h*.36]]);
+  mark(w*.83,h*.045,w*.105);tx(title,m,h*.10,w*.74,s*.056,'#fff');
+  multiline(name,m,h*.137,w-2*m,h*.18,s*.099,'#fff','left','700');
+  box(m,h*.325,w*.28,Math.max(5,s*.007),'#f1cc86');
+  let by=h*.40;if(!im){x.fillStyle=shade(a,'14');x.beginPath();x.arc(w*.87,h*.74,s*.19,0,TAU);x.fill();x.strokeStyle=shade(a,'30');x.lineWidth=s*.004;x.beginPath();x.arc(w*.87,h*.74,s*.135,0,TAU);x.stroke()}if(im){portrait(m,by,w-2*m,h*.25);by=h*.68}
+  multiline(body,m,by,w-2*m,h*.82-by,s*.047,ink);
+  box(0,h*.87,w,h*.13,a);tx(footer,w/2,h*.944,w-2*m,s*.045,'#fff','700','center');
+ }else if(v===1){
+  box(0,0,w,h,bg);box(0,0,w*.11,h,a);let L=w*.17,aw=w-L-m;
+  mark(w*.85,h*.03,w*.095);tx(title,L,h*.10,aw-w*.10,s*.050,a);
+  multiline(name,L,h*.14,aw,h*.21,s*.087,ink,'left','700');box(L,h*.36,aw,4,a);
+  if(im){portrait(L,h*.39,aw*.45,h*.35);multiline(body,L+aw*.51,h*.40,aw*.49,h*.40,s*.038,ink)}
+  else{let rows=body.split(/\n|\s*\|\s*/).filter(Boolean);if(rows.length>8)throw Error('Use up to eight detail lines in this layout.');let rh=h*.41/Math.max(1,rows.length);for(let i=0;i<rows.length;i++){let yy=h*.40+i*rh;box(L,yy,aw,rh*.87,shade(a,i%2?'14':'22'),s*.012);tx(rows[i],L+s*.024,yy+rh*.55,aw-s*.048,Math.min(s*.047,rh*.44),ink,'600')}}
+  box(L,h*.87,aw,h*.075,a,s*.018);tx(footer,L+aw/2,h*.918,aw-s*.03,s*.04,'#fff','700','center');
+ }else{
+  box(0,0,w,h,dark);accentOutline(m*.48,m*.48,w-m*.96,h-m*.96);diagonal(a,[[0,0],[w*.25,0],[0,h*.19]]);
+  diagonal(a,[[w,h],[w*.75,h],[w,h*.19+h*.62]]);
+  mark(w*.84,h*.04,w*.10);tx(title,w/2,h*.10,w*.69,s*.052,'#e3cf9d','700','center');
+  multiline(name,w/2,h*.14,w-3*m,h*.19,s*.095,'#fff','center','700');
+  let by=h*.36;if(im){portrait(w*.18,by,w*.64,h*.27);by=h*.66}
+  box(m,by,w-2*m,h*.84-by,'#f8f6f1',s*.025);multiline(body,w/2,by+s*.018,w-3*m,h*.84-by-s*.036,s*.042,ink,'center');
+  tx(footer,w/2,h*.94,w-2*m,s*.04,'#fff','700','center');
+ }
+ return c
+}
+renderStudioCard=function(id,o,im=null,logo=null){
+ return ['employee-id','student-id','id-card','poster'].includes(id)?professionalCard(id,o,im,logo):previousSpecialCard(id,o,im,logo)
+};
+renderCard=renderStudioCard;

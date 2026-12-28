@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const ctx=vm.createContext({Uint8ClampedArray,Uint8Array,Int32Array,Math,Number,Error});vm.runInContext(fs.readFileSync('dist/document-pro.js','utf8'),ctx);const test=s=>vm.runInContext(s,ctx);
+assert.equal(test('dpValidQuad([[0,0],[1,0],[1,1],[0,1]])'),true);assert.equal(test('dpValidQuad([[0,0],[1,1],[1,0],[0,1]])'),false);
+assert.equal(test(`(()=>{let q=[[.1,.2],[.9,.1],[.8,.9],[.2,.8]],h=dpHomography(q),uv=[[0,0],[1,0],[1,1],[0,1]];return uv.every(([u,v],i)=>dpProject(h,u,v).every((p,j)=>Math.abs(p-q[i][j])<1e-8));})()`),true);
+assert.equal(test(`(()=>{let d=new Uint8ClampedArray([255,0,0,255,0,255,0,255,0,0,255,255,255,255,255,255]),o=dpWarp(d,2,2,[[0,0],[1,0],[1,1],[0,1]],2,2);return o.every((v,i)=>v===d[i])})()`),true);
+assert.equal(test(`(()=>{let w=5,h=5,d=new Uint8ClampedArray(w*h*4).fill(255);for(let y=1;y<=3;y++)for(let x=1;x<=3;x++)if(x!==2||y!==2){let j=(y*w+x)*4;d[j]=d[j+1]=d[j+2]=0}let r=dpBackground(d,w,h,[255,255,255],8,0,null);return r.removed===16&&r.data[3]===0&&r.data[(2*w+2)*4+3]===255&&r.data[(w+1)*4+3]===255})()`),true);
+assert.equal(test(`(()=>{let d=new Uint8ClampedArray(3*3*4).fill(255),r=dpBackground(d,3,3,[255,255,255],5,0,[12,34,56]);return r.data[0]===12&&r.data[1]===34&&r.data[2]===56&&r.data[3]===255})()`),true);
+console.log('PASS: convex quad validation; projective mapping; identity warp; border-only transparency preserves enclosed white region; replacement color.');
