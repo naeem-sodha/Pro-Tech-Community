@@ -18,3 +18,8 @@ Actual browser preview:
 - Screenshots are captured from this actual app using only synthetic data.
 
 Limitations: not all catalog tools have individual end-to-end tests, and actual hardware print accuracy, live external services and public adoption are unverified. No government issuance or online payments are provided.
+
+## v0.2.0 additions
+- Portal directory cards, options dialog, filters and direct links; exact route/count/search regression tests.
+- Enhanced passport photo layout control and preview geometry; browser controls observed with dummy data; complete per-tool browser audit remains pending.
+- Benchmark matrix maps 164 references; it is research guidance, not a claim of equivalent advanced workflows or independent usage measurements.

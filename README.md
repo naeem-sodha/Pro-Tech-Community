@@ -1,4 +1,4 @@
-# Pro Tech Community Edition
+# Pro Tech Community Edition · v0.2.0
 
 **One workspace. Every cyber café.** A free, independent, browser-based toolkit for small cyber cafés, print shops, community service desks, and developers building local-first document workflows.
 
@@ -6,6 +6,13 @@
 
 ## Why this project exists
 Small digital service desks often need multiple separate utilities to prepare documents, photos, print sheets and service requests. Pro Tech combines those everyday workflows in an accessible English/Gujarati interface. Its core tools run in the browser, without a required account or subscription. It aims to reduce repeated uploads of sensitive files and support small operators who lack expensive software budgets.
+
+## What is new in v0.2.0
+- Portal cards now provide direct links, an options dialog, category filters, count, saved items and reset.
+- Photo layout adds size presets, keyboard/pointer adjustment, zoom and rotation controls, and a paginated live sheet preview. Export remains 300 DPI with physical PDF dimensions.
+- Customer-session clearing now releases temporary previews, selected files and results; automatic clearing after exports can be turned off per tool. Downloads remain on the device. This is not forensic erasure.
+- Speech recognition requires supported on-device recognition and an installed language pack. There is no cloud fallback.
+- The [164-entry comparison matrix](qa/TOOL_BENCHMARK_164.csv) and [benchmark guidance](qa/TOOL_BENCHMARK_GUIDANCE.md) identify improvement priorities, not implemented feature parity or audited external claims.
 
 ## What is included
 - 164 catalogue entries, 162 basic included workflows, and 2 clearly marked unavailable entries.
@@ -46,7 +53,7 @@ npm test
 ```
 The tests verify catalogue sizes, core algorithms, PDF/QR generation, physical photo geometry, photo adjustment, appointment dates, 204 unique template compositions, portal routing, empty initial rates and owner-identifier exclusion. Browser-tested workflows include global Gujarati Aadhaar search, template studio, anonymous shop setup, 0/181 initial rates, and a synthetic local appointment draft without a merchant or outbound message.
 
-Not all 162 workflows have been tested end to end. Actual printer calibration, broad adoption, multilingual OCR, advanced AI image features and regulated-service availability are not established. Two tools remain unavailable; others may require supported browser features. The optional public IP and YouTube thumbnail tools use external requests only when initiated; voice recognition may use the browser vendor's service.
+Not all 162 workflows have been tested end to end. Actual printer calibration, broad adoption, multilingual OCR, advanced AI image features and regulated-service availability are not established. Two tools remain unavailable; others may require supported browser features. The optional public IP and YouTube thumbnail tools use external requests only when initiated; local voice recognition is conditional on browser support and installed language packs.
 
 ## Open-source maintenance
 The release is MIT for original project code, with third-party licenses preserved. Initial development was AI-assisted and is meant for active human maintenance. This is an early community release, not a claim of widespread deployment, users, stars, or commercial traction.

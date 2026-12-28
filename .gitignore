@@ -3,4 +3,6 @@ node_modules/
 *.log
 qa/template-renders/
 qa/v3-passport-landscape.png
+
 .openai/
+dist/downloads/*.zip

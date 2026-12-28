@@ -15,41 +15,84 @@ function adjustedPhoto(x,im,xx,yy,w,h,a){
  let z=(a.fit==='contain'?Math.min(w/sw,h/sh):Math.max(w/sw,h/sh))*a.zoom/100;
  x.translate((a.x/100)*w/2,(a.y/100)*h/2);x.rotate(rad);x.drawImage(im,-iw*z/2,-ih*z/2,iw*z,ih*z);x.restore();
 }
-function createPhotoPages(ims,s,adjustments,variant){
- const q=photoGeometry(s),{pw,ph,w,h,g,m,b,copies,cols,per,px}=q,cs=[];
- for(let p=0;p<Math.ceil(copies/per);p++){
+// Shared sheet compositor: exports use 300 DPI; preview draws only one selected page at screen scale.
+function renderPhotoPage(ims,s,adjustments,variant,q,p,px=q.px){
+ const {pw,ph,w,h,g,m,b,copies,cols,per}=q;
  let c=canvas(pw*px,ph*px,'#fff'),x=c.getContext('2d'),count=Math.min(per,copies-p*per),usedRows=Math.ceil(count/cols);
  let ox=variant===1?(pw-(Math.min(cols,count)*w+(Math.min(cols,count)-1)*g))/2:m,oy=variant===1?(ph-(usedRows*h+(usedRows-1)*g))/2:m;
- for(let j=0;j<count;j++){let i=(p*per+j)%ims.length,xx=(ox+(j%cols)*(w+g))*px,yy=(oy+Math.floor(j/cols)*(h+g))*px;adjustedPhoto(x,ims[i],xx,yy,w*px,h*px,{...adjustments[i],fit:s.fit,bg:s.bg});
+ for(let j=0;j<count;j++){let i=ims.length?(p*per+j)%ims.length:0,xx=(ox+(j%cols)*(w+g))*px,yy=(oy+Math.floor(j/cols)*(h+g))*px;
+ if(ims.length)adjustedPhoto(x,ims[i],xx,yy,w*px,h*px,{...adjustments[i],fit:s.fit,bg:s.bg});else{x.fillStyle='#e1e7ef';x.fillRect(xx,yy,w*px,h*px)}
  if(b>0){x.strokeStyle=s.borderColor;x.lineWidth=b*px;x.strokeRect(xx+b*px/2,yy+b*px/2,(w-b)*px,(h-b)*px)}
  if(variant===2){let d=Math.min(g/2,m,1)*px;if(d>0){x.strokeStyle='#888';x.lineWidth=.7;x.setLineDash([3,3]);x.strokeRect(xx-d,yy-d,w*px+2*d,h*px+2*d);x.setLineDash([])}}}
- cs.push(c)
- }
+ return c;
+}
+function createPhotoPages(ims,s,adjustments,variant){
+ const q=photoGeometry(s),cs=[];
+ for(let p=0;p<Math.ceil(q.copies/q.per);p++)cs.push(renderPhotoPage(ims,s,adjustments,variant,q,p));
  return {cs,q};
 }
 const oldPhotoSheetV3=photoSheet;
 photoSheet=function(t){if(t.kind!=='photo-sheet')return oldPhotoSheetV3(t);
- let ims=[],adj=[],selected=0,seq=0;
+ let ims=[],adj=[],selected=0,seq=0,page=0,raf=0,frameCanvas=null,frameQ=null,drag=null;
+ const presets={'35x45':[35,45],'25x35':[25,35],'30x40':[30,40],'40x50':[40,50],'50x50':[50,50],'51x51':[50.8,50.8],'60x70':[60,70]};
+ const defaultSize=t.id==='passport'?'35x45':'60x70',sliderKeys=[['zoom','zoom','%'],['panx','x','%'],['pany','y','%'],['rotate','rotate','°']];
+ const slider=(id,label,value,min,max)=>'<label class="field" for="f-'+id+'"><span>'+label+' <output id="photo-output-'+id+'" for="f-'+id+'">'+value+'</output></span><input id="f-'+id+'" type="range" value="'+value+'" min="'+min+'" max="'+max+'" step="1"></label>';
  fields(file('images','Select original photo(s)','image/*',true)+sel('paper','Print paper',[['a4','A4 · 210 × 297 mm'],['4x6','4 × 6 in'],['5x7','5 × 7 in']],'a4')+
  row(sel('paperOrientation','Paper orientation',[['portrait','Portrait'],['landscape','Landscape']],'portrait'),sel('photoOrientation','Photo orientation',[['portrait','Portrait'],['landscape','Landscape']],'portrait'))+
- row(field('width','Photo width (mm)',t.id==='passport'?35:60,'number','min=5 max=297 step=.1'),field('height','Photo height (mm)',t.id==='passport'?45:70,'number','min=5 max=297 step=.1'))+
+ sel('photoPreset','Photo size presets (generic dimensions)',[['35x45','35 × 45 mm'],['25x35','25 × 35 mm'],['30x40','30 × 40 mm'],['40x50','40 × 50 mm'],['50x50','50 × 50 mm'],['51x51','2 × 2 in · 50.8 × 50.8 mm'],['60x70','60 × 70 mm'],['custom','Custom size']],defaultSize)+
+ row(field('width','Photo width (mm)',presets[defaultSize][0],'number','min=5 max=297 step=.1'),field('height','Photo height (mm)',presets[defaultSize][1],'number','min=5 max=297 step=.1'))+
  row(field('copies','Copies',t.id==='passport'?12:8,'number','min=1 max=100'),field('gap','Gap (mm)',3,'number','min=0 max=30 step=.1'),field('margin','Outer margin (mm)',5,'number','min=0 max=30 step=.1'))+
  row(field('border','Border thickness (mm)',.25,'number','min=0 max=5 step=.05'),field('borderColor','Border colour','#333333','color'),field('bg','Photo background','#ffffff','color'))+
  sel('fit','Image placement',[['cover','Fill frame / adjustable crop'],['contain','Fit entire original photo']],'cover')+
- '<section class="photo-adjust"><h3>Photo adjustment</h3><label class="field">Edit photo<select id="f-editPhoto"><option>Choose images first</option></select></label><div id="photo-frame" class="photo-frame"><p>Upload a photo to adjust it here</p></div><p class="note">Drag the image inside the frame or use the controls. Each photo has its own adjustment.</p>'+
- row(field('zoom','Zoom %',100,'range','min=50 max=300 step=1'),field('panx','Horizontal position',0,'range','min=-100 max=100'),field('pany','Vertical position',0,'range','min=-100 max=100'))+
- row(field('rotate','Rotation °',0,'range','min=-180 max=180'),'<button type="button" class="secondary" id="photo-reset">Reset adjustment</button>')+'</section>');
+ '<section class="photo-adjust photo-adjust-v9"><h3>Photo adjustment</h3><label class="field">Edit photo<select id="f-editPhoto"><option>Choose images first</option></select></label><div id="photo-frame" class="photo-frame"><p>Upload a photo to adjust it here</p></div><p class="note">Drag the photo, or focus it and use arrow keys to move. Each uploaded photo has its own adjustment.</p>'+
+ '<div class="photo-quick-buttons"><button class="secondary" type="button" id="photo-zoom-out" aria-label="Zoom out by 10 percent">− Zoom</button><button class="secondary" type="button" id="photo-zoom-in" aria-label="Zoom in by 10 percent">+ Zoom</button><button class="secondary" type="button" id="photo-turn-left" aria-label="Rotate left by 90 degrees">↺ Rotate</button><button class="secondary" type="button" id="photo-turn-right" aria-label="Rotate right by 90 degrees">↻ Rotate</button><button class="secondary" type="button" id="photo-center">Center</button><button type="button" class="secondary" id="photo-reset">Reset adjustment</button></div>'+
+ '<div class="photo-sliders">'+row(slider('zoom','Zoom',100,50,300),slider('rotate','Rotation',0,-180,180))+row(slider('panx','Horizontal position',0,-100,100),slider('pany','Vertical position',0,-100,100))+'</div></section>'+
+ '<section class="photo-preview-card"><h3 class="photo-preview-title">Live print-sheet preview</h3><div id="photo-sheet-stats" class="photo-preview-stats" role="status" aria-live="polite"></div><div id="photo-sheet-preview"></div><div class="actions"><button type="button" class="secondary" id="photo-page-prev" aria-label="Previous preview page">← Previous</button><button type="button" class="secondary" id="photo-page-next" aria-label="Next preview page">Next →</button></div><p class="note">Preview is scaled for screen. The exported PDF uses actual physical dimensions at 300 DPI. Multiple photos cycle in upload order.</p></section>');
+ const fileInput=E('#f-images');let disposed=false,layoutPicker=null;const active=()=>!disposed&&E('#f-images')===fileInput;
+ activeCleanup=()=>{disposed=true;seq++;if(raf)cancelAnimationFrame(raf);layoutPicker?.removeEventListener('click',schedulePreview);ims=[];adj=[];drag=null;if(frameCanvas){frameCanvas.width=1;frameCanvas.height=1}frameCanvas=null;frameQ=null;fileInput.value='';};
  const settings=()=>Object.fromEntries(['paper','paperOrientation','photoOrientation','width','height','copies','gap','margin','border','borderColor','bg','fit'].map(id=>[id,V(id)]));
  const reset=()=>({zoom:100,x:0,y:0,rotate:0});
- const controls=()=>{let a=adj[selected]||reset();for(let [id,k] of [['zoom','zoom'],['panx','x'],['pany','y'],['rotate','rotate']])E('#f-'+id).value=a[k]};
- function preview(){if(!ims.length)return;try{let q=photoGeometry(settings()),f=E('#photo-frame'),d=320/Math.max(q.w,q.h),c=canvas(q.w*d,q.h*d,'#fff'),x=c.getContext('2d');adjustedPhoto(x,ims[selected],0,0,c.width,c.height,{...adj[selected],fit:V('fit'),bg:V('bg')});if(q.b){x.strokeStyle=V('borderColor');x.lineWidth=q.b*d;x.strokeRect(q.b*d/2,q.b*d/2,c.width-q.b*d,c.height-q.b*d)}f.replaceChildren(c);let drag=null;c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,ax:adj[selected].x,ay:adj[selected].y};c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;let r=c.getBoundingClientRect();adj[selected].x=clamp(drag.ax+(e.clientX-drag.x)*200/r.width,-100,100);adj[selected].y=clamp(drag.ay+(e.clientY-drag.y)*200/r.height,-100,100);controls();adjustedPhoto(x,ims[selected],0,0,c.width,c.height,{...adj[selected],fit:V('fit'),bg:V('bg')});if(q.b){x.strokeStyle=V('borderColor');x.lineWidth=q.b*d;x.strokeRect(q.b*d/2,q.b*d/2,c.width-q.b*d,c.height-q.b*d)}};c.onpointerup=c.onpointercancel=()=>{drag=null};msg('')}catch(e){msg(e.message)}}
- E('#f-images').onchange=async()=>{const n=++seq;try{let a=await Promise.all(F('images').map(img));if(n!==seq||!E('#photo-frame'))return;ims=a;adj=ims.map(reset);selected=0;E('#f-editPhoto').innerHTML=ims.map((_,i)=>'<option value="'+i+'">Photo '+(i+1)+'</option>').join('');controls();preview()}catch(e){msg(e.message)}};
- E('#f-editPhoto').onchange=()=>{selected=+V('editPhoto');controls();preview()};
- for(let [id,k] of [['zoom','zoom'],['panx','x'],['pany','y'],['rotate','rotate']])E('#f-'+id).oninput=()=>{if(adj[selected]){adj[selected][k]=N(id);preview()}};
- for(let k of ['paper','paperOrientation','width','height','gap','margin','border','borderColor','bg','fit'])E('#f-'+k).oninput=preview;
- E('#f-photoOrientation').onchange=()=>{let w=N('width'),h=N('height'),v=V('photoOrientation');if((v==='landscape'&&h>w)||(v==='portrait'&&w>h)){E('#f-width').value=h;E('#f-height').value=w}preview()};
- E('#photo-reset').onclick=()=>{if(adj[selected]){adj[selected]=reset();controls();preview()}};
- note('300 DPI • Exact millimetres • Border 0 for borderless. Print PDF at Actual size / 100%. Verify destination passport/ID photo requirements; this is a generic photo layout tool.');
+ const controls=()=>{let a=adj[selected]||reset();for(let [id,k,unit] of sliderKeys){E('#f-'+id).value=a[k];E('#photo-output-'+id).textContent=Math.round(a[k])+unit}};
+ function renderPreview(){
+ if(!active())return;
+ try{
+ const s=settings(),q=photoGeometry(s),f=E('#photo-frame'),count=Math.ceil(q.copies/q.per);
+ if(ims.length){
+ let d=320/Math.max(q.w,q.h);
+ if(!frameCanvas||frameQ?.w!==q.w||frameQ?.h!==q.h){
+  let c=canvas(q.w*d,q.h*d,'#fff');c.tabIndex=0;c.setAttribute('role','img');c.setAttribute('aria-label','Photo crop preview. Use arrow keys to reposition; hold Shift for larger steps.');
+  c.onpointerdown=e=>{e.preventDefault();c.focus();drag={id:e.pointerId,x:e.clientX,y:e.clientY,ax:adj[selected].x,ay:adj[selected].y};c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let r=c.getBoundingClientRect();adj[selected].x=clamp(drag.ax+(e.clientX-drag.x)*200/r.width,-100,100);adj[selected].y=clamp(drag.ay+(e.clientY-drag.y)*200/r.height,-100,100);controls();schedulePreview()};
+  c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{drag=null};
+  c.onkeydown=e=>{if(!adj[selected]||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();let step=e.shiftKey?10:2,a=adj[selected];if(e.key==='ArrowLeft')a.x=clamp(a.x-step,-100,100);if(e.key==='ArrowRight')a.x=clamp(a.x+step,-100,100);if(e.key==='ArrowUp')a.y=clamp(a.y-step,-100,100);if(e.key==='ArrowDown')a.y=clamp(a.y+step,-100,100);controls();schedulePreview()};
+  frameCanvas=c;frameQ=q;f.replaceChildren(c);
+ }
+ let c=frameCanvas,x=c.getContext('2d');adjustedPhoto(x,ims[selected],0,0,c.width,c.height,{...adj[selected],fit:s.fit,bg:s.bg});if(q.b){x.strokeStyle=s.borderColor;x.lineWidth=q.b*d;x.strokeRect(q.b*d/2,q.b*d/2,c.width-q.b*d,c.height-q.b*d)}
+ }else{frameCanvas=null;frameQ=null;f.textContent='Upload a photo to adjust it here'}
+ page=clamp(page,0,count-1);let preview=renderPhotoPage(ims,s,adj,studioVariant,q,page,540/Math.max(q.pw,q.ph));preview.setAttribute('role','img');preview.setAttribute('aria-label','Print sheet page '+(page+1)+' of '+count);preview.style.maxWidth='100%';preview.style.height='auto';E('#photo-sheet-preview').replaceChildren(preview);
+ let shown=Math.min(q.per,q.copies-page*q.per);
+ E('#photo-sheet-stats').textContent=q.w+' × '+q.h+' mm photos • '+q.pw+' × '+q.ph+' mm paper • '+q.cols+' columns × '+q.rows+' rows • '+q.copies+' total copies • '+shown+' on page '+(page+1)+' of '+count+(ims.length?'':' • Upload photos to fill the layout');
+ E('#photo-page-prev').disabled=page===0;E('#photo-page-next').disabled=page===count-1;msg('');
+ }catch(e){E('#photo-sheet-preview').replaceChildren();E('#photo-sheet-stats').textContent=e.message;E('#photo-page-prev').disabled=E('#photo-page-next').disabled=true;msg(e.message)}
+ }
+ function schedulePreview(){if(!active())return;if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;renderPreview()})}
+ fileInput.onchange=async()=>{const n=++seq;try{let a=await Promise.all(F('images').map(img));if(n!==seq||!active())return;ims=a;adj=ims.map(reset);selected=0;page=0;drag=null;E('#f-editPhoto').innerHTML=ims.length?ims.map((_,i)=>'<option value="'+i+'">Photo '+(i+1)+'</option>').join(''):'<option>Choose images first</option>';controls();schedulePreview()}catch(e){if(n===seq&&active()){ims=[];adj=[];selected=page=0;frameCanvas=null;frameQ=null;E('#f-editPhoto').innerHTML='<option>Choose images first</option>';controls();renderPreview();msg(e.message)}}};
+ E('#f-editPhoto').onchange=()=>{selected=+V('editPhoto')||0;drag=null;controls();schedulePreview()};
+ for(let [id,k] of sliderKeys)E('#f-'+id).oninput=()=>{if(adj[selected]){adj[selected][k]=N(id);controls();schedulePreview()}};
+ function changeAdjustment(fn){if(adj[selected]){fn(adj[selected]);controls();schedulePreview()}}
+ E('#photo-zoom-out').onclick=()=>changeAdjustment(a=>a.zoom=clamp(a.zoom-10,50,300));
+ E('#photo-zoom-in').onclick=()=>changeAdjustment(a=>a.zoom=clamp(a.zoom+10,50,300));
+ E('#photo-turn-left').onclick=()=>changeAdjustment(a=>a.rotate=((a.rotate-90+180+360)%360)-180);
+ E('#photo-turn-right').onclick=()=>changeAdjustment(a=>a.rotate=((a.rotate+90+180)%360)-180);
+ E('#photo-center').onclick=()=>changeAdjustment(a=>{a.x=0;a.y=0});
+ E('#photo-reset').onclick=()=>changeAdjustment(a=>Object.assign(a,reset()));
+ E('#photo-page-prev').onclick=()=>{page--;schedulePreview()};E('#photo-page-next').onclick=()=>{page++;schedulePreview()};
+ E('#f-photoPreset').onchange=()=>{let a=presets[V('photoPreset')];if(a){let [w,h]=a;if(V('photoOrientation')==='landscape'&&h>w)[w,h]=[h,w];E('#f-width').value=w;E('#f-height').value=h;page=0;schedulePreview()}};
+ for(let k of ['width','height'])E('#f-'+k).oninput=()=>{E('#f-photoPreset').value='custom';page=0;schedulePreview()};
+ for(let k of ['paper','paperOrientation','copies','gap','margin','border','borderColor','bg','fit'])E('#f-'+k).oninput=()=>{if(['paper','paperOrientation','copies','gap','margin'].includes(k))page=0;schedulePreview()};
+ E('#f-photoOrientation').onchange=()=>{let w=N('width'),h=N('height'),v=V('photoOrientation');if((v==='landscape'&&h>w)||(v==='portrait'&&w>h)){E('#f-width').value=h;E('#f-height').value=w}page=0;schedulePreview()};
+ controls();schedulePreview();requestAnimationFrame(()=>{if(active()){layoutPicker=E('#studio-template-picker');layoutPicker?.addEventListener('click',schedulePreview)}});
+ note('300 DPI • Exact millimetres • Border 0 for borderless. Print PDF at Actual size / 100%. Verify destination passport/ID photo requirements; these are generic photo sizes, not official compliance presets.');
  button('Create print-ready sheet',async()=>{if(!ims.length)throw Error('Select your photos first.');let {cs,q}=createPhotoPages(ims,settings(),adj,studioVariant),b=await canvasPDF(cs,[q.pw*72/25.4,q.ph*72/25.4]);await showPDF(b,'photo-sheet.pdf');E('#result-note').textContent=q.w+' × '+q.h+' mm · '+q.pw+' × '+q.ph+' mm paper · 300 DPI · '+cs.length+' page(s)';action('First page JPG',async()=>download(await cblob(cs[0],'image/jpeg',.98),'photo-sheet.jpg'));action('First page PNG',async()=>download(await cblob(cs[0]),'photo-sheet.png'))});
 };
 // Three distinct production compositions for service posters, business cards, and rate tables.
