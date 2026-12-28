@@ -1,6 +1,6 @@
 {
   "catalogue": 175,
-  "enabled": 173,
+  "enabled": 175,
   "unique": 175,
   "checks": {
     "md5": true,
@@ -18,7 +18,7 @@
   },
   "browserVerified": [],
   "limitations": [
-    "173 workflows implemented, two entries unavailable.",
+    "175 workflows included; some are deliberately basic or browser-dependent.",
     "Advanced features simplified or browser-dependent; not all individually end-to-end tested.",
     "AI segmentation, multilingual OCR, native Excel upload, full transliteration, complete astrology and all advanced templates not equivalent to reference.",
     "No accounts, payments or online government issuance."

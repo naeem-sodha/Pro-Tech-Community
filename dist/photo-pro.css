@@ -3,3 +3,5 @@
 
 /* Start with one compact upload step, then reveal the calibrated print editor. */
 .workspace:has(.pp-root:not(.pp-has-photo)){display:block}.workspace:has(.pp-root:not(.pp-has-photo))>.panel:first-child{max-width:620px;margin:20px auto 0}.workspace:has(.pp-root:not(.pp-has-photo))>.panel:nth-child(2){display:none}.pp-root:not(.pp-has-photo) .pp-details,.pp-root:not(.pp-has-photo) .pp-adjustments,.pp-root:not(.pp-has-photo) .pp-related{display:none}.workspace:has(.pp-root:not(.pp-has-photo)) #tool-actions,.workspace:has(.pp-root:not(.pp-has-photo)) #tool-note{display:none}
+
+.pp-quality{margin:0;text-align:center;font-size:13px;color:var(--primary);padding:8px;border-radius:8px;background:var(--tint)}.pp-quality:empty{display:none}.pp-quality.warn{color:#8f4b00;background:#fff2ce}.pp-field select,.pp-field input{min-height:42px}.pp-quick button,.pp-related button{min-height:38px}

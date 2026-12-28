@@ -24,6 +24,9 @@ Limitations: not all catalog tools have individual end-to-end tests, and actual 
 - Enhanced passport photo layout control and preview geometry; browser controls observed with dummy data; complete per-tool browser audit remains pending.
 - Benchmark matrix maps 164 references; it is research guidance, not a claim of equivalent advanced workflows or independent usage measurements.
 
-## v0.3.0 additions
+## v0.4.0 additions
 
 Directory navigation and 175 unique tools, photo-layout export geometry and exact PDF sizes, document projective crop and border-only alpha removal; 75 portals (96 links). Template tests now render 207 original variants. All new file inputs are local. Synthetic algorithm tests are not equivalent to a full real-customer/browser interoperability audit.
+
+## Latest v0.4.0 browser audit
+See [WORKFLOW_QA_V04.md](../qa/WORKFLOW_QA_V04.md) for all test counts, scope and conditional failures. Older counts above are historical.

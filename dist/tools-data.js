@@ -118,7 +118,7 @@ design|birthday|Birthday Invitation|જન્મદિવસ આમંત્ર�
 text|voice|Voice Typing|બોલીને ટાઇપ કરો|voice
 text|number-words|Number to Words|આંકડા શબ્દોમાં|number-words
 text|meta|Meta Title & Description|એસઇઓ ટાઇટલ વર્ણન|meta
-text|krutidev|Kruti Dev / Unicode Converter|કૃતિદેવ યુનિકોડ|pending
+text|krutidev|Kruti Dev / Unicode Converter|કૃતિદેવ યુનિકોડ|krutidev
 text|case|Text Case Converter|લખાણનું કેસ બદલો|text-case
 text|wordcount|Word Counter|શબ્દો ગણો|wordcount
 text|password|Password Generator|મજબૂત પાસવર્ડ બનાવો|password
@@ -144,7 +144,7 @@ effects|cartoon|Cartoon Photo|કાર્ટૂન ફોટો|effect
 effects|eye|Eye Colour Changer|આંખનો રંગ બદલો|paint
 effects|hair|Hair Colour Changer|વાળનો રંગ બદલો|paint
 effects|pixel|Pixel Art Maker|પિક્સલ આર્ટ|pixel
-fun|kundli|Kundli & Horoscope|કુંડળી અને રાશિફળ|pending
+fun|kundli|Basic Kundli Chart (Approx.)|મૂળભૂત કુંડળી ચાર્ટ (અંદાજિત)|kundli
 fun|prank-call|Prank Incoming Call|મજાક માટે નકલી કોલ|prank
 fun|couple|Couple Name Mixer|કપલ નામ મિક્સ|fun
 fun|breaking|Funny Breaking News|મજેદાર બ્રેકિંગ ન્યૂઝ|card

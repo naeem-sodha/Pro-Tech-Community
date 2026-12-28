@@ -15,3 +15,8 @@ Original application source is separate from bundled dependencies. Do not relice
 | Noto Sans / Noto Sans Gujarati / Noto Sans Devanagari | SIL Open Font License 1.1 — dist/fonts/NOTICE.txt |
 
 Vendor code is included in its distribution form. Upstream packages are available from their standard npm repositories. The first-party template preview art and UI icons are original synthetic assets; no official government logos or private customer photos were included.
+
+- Kruti Dev Unicode converter: https://github.com/enanju/Kruti-Dev-Unicode (MIT; source blob 01176c09bfd8193502da4dad6c6efa0afafdf6ed). Copyright 2026 SmallSEOToolsPro; mapping portions 2026 BharatType. Full license: dist/vendor/krutidev-LICENSE.txt.
+- Vedic Ephemeris: https://github.com/heirmez/vedic-ephemeris (MIT, source blob 7410c13b04347fa2e75abeaab9168aebdca09cac). Copyright 2026 Kalmanas. Full license: dist/vendor/vedic-ephemeris-LICENSE.txt. Used for approximate educational charts only, not precision astrology.
+
+- jsQR https://github.com/cozmo/jsQR, Apache-2.0, source blob 99ea9df26907009e5553233ffe03c529c1521739. Local image QR decoding; complete license at dist/vendor/jsQR-LICENSE.txt.
